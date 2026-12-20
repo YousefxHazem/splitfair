@@ -1,0 +1,13 @@
+# Secrets: never upload these
+.env
+**/.env
+!**/.env.example
+# Downloaded or installed on first start
+node_modules/
+runtime/
+# Local data
+server/data/
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
