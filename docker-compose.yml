@@ -1,0 +1,21 @@
+# Run with: docker compose up --build   then open http://localhost:5000
+# Sign in with yousef@splitfair.bh / SplitFair2026
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - splitfair-data:/data/db
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/splitfair
+      JWT_SECRET: change-this-to-a-long-random-secret
+      SEED_DEMO: "1"
+      # ANTHROPIC_API_KEY: put your key here, or in a .env file next to this one, to read any receipt
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      - mongo
+volumes:
+  splitfair-data:

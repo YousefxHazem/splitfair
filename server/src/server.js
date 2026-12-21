@@ -5,7 +5,8 @@ const { createApp } = require('./app');
 
 (async () => {
   await db.connect();
-  if (config.useMemoryDb) await require('./seed').seed();
+  // Demo data: always in memory mode, and on request (SEED_DEMO=1) with a real database, for example in Docker.
+  if (config.useMemoryDb || process.env.SEED_DEMO === '1') await require('./seed').seed();
   const app = createApp();
   const server = app.listen(config.port, () => {
     console.log(`SplitFair running at http://localhost:${config.port}`);

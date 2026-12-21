@@ -1,5 +1,7 @@
 # SplitFair
 
+[![CI](https://github.com/YousefxHazem/splitfair/actions/workflows/ci.yml/badge.svg)](https://github.com/YousefxHazem/splitfair/actions/workflows/ci.yml)
+
 Splitting a restaurant bill is easy when everyone pays the same. It gets awkward when people ordered different things, a few of them shared a dish, and there's VAT and a service charge on top. SplitFair fixes that. Take a photo of the receipt, tap who had what, and everyone sees exactly what they owe.
 
 Designed and built by **Yousef Hazem Abdulwahed**.
@@ -12,6 +14,7 @@ Designed and built by **Yousef Hazem Abdulwahed**.
 - **Installable web app (PWA).** Works on phones like a native app, with a camera upload and sharing straight to WhatsApp.
 - **Security.** JWT sign in, bcrypt, rate limiting, input validation and secure headers with helmet.
 - **Testing.** Automated API and logic tests, plus 54 end to end browser runs on a desktop and two phone sizes.
+- **DevOps.** Runs anywhere with Docker and docker compose, and GitHub Actions runs the tests and builds the Docker image on every push.
 - **Easy to run.** One click start on Mac and Windows that downloads Node.js and the database by itself.
 
 ![Bill summary](docs/screenshots/summary.png)
@@ -54,6 +57,16 @@ To use it from a phone on the same Wi-Fi, open `http://<your computer's IP addre
 **Seeing the AI without a key.** The three sample receipts in `server/demo` come with the reading Claude made of them, saved, so you can see exactly what the AI extracted even with no key. The demo account also starts with one finished bill made from that reading. Any other receipt can be typed in by hand.
 
 **Reading any receipt.** To read real receipts, get a key at https://console.anthropic.com, double click **Add Claude Key** in the Start Here folder, paste it and start SplitFair again. The key is saved only in `server/.env` on your computer and is never uploaded.
+
+### With Docker
+
+If you have Docker, run this in the project folder:
+
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:5000. Sign in with **yousef@splitfair.bh** and **SplitFair2026**. Your data is kept in a Docker volume between runs. To use the AI, put your key in a `.env` file next to `docker-compose.yml` (for example `ANTHROPIC_API_KEY=...`). The file is never uploaded.
 
 ## For developers
 
